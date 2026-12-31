@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="السكرمي" />
+    <title>السكرمي</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="gameCanvas" aria-label="لعبة سباق السيارات"></canvas>
+
+      <header class="hud">
+        <div class="hud-card">
+          <span>المسافة</span>
+          <strong id="distance">0 م</strong>
+        </div>
+        <button id="soundButton" class="sound-button" type="button" aria-label="تشغيل أو كتم الأصوات">🔊</button>
+        <div class="hud-card best">
+          <span>العملة والسجل</span>
+          <strong><span id="coinCount">0</span> 🪙 · <span id="bestDistance">0 م</span></strong>
+        </div>
+      </header>
+
+      <div id="countdown" class="countdown" hidden>3</div>
+
+      <section id="startScreen" class="overlay">
+        <div class="panel lobby-panel">
+          <div class="store-topbar">
+            <div class="store-avatar">ن</div>
+            <div class="store-search">ابحث عن الألعاب والسيارات</div>
+            <button id="installButton" class="store-profile" type="button" aria-label="تثبيت اللعبة" title="تثبيت اللعبة">⬇</button>
+          </div>
+          <nav class="store-categories" aria-label="أقسام المتجر">
+            <button type="button" class="active">السباقات</button>
+            <button type="button">السيارات</button>
+            <button type="button">أحدث الألعاب</button>
+          </nav>
+          <div class="lobby-brand">
+            <div class="trophy">🏁</div>
+            <div>
+              <p class="eyebrow">سباق ليلي</p>
+              <h1>السكرمي</h1>
+            </div>
+          </div>
+          <div class="car-preview">
+            <span id="previewGlow"></span>
+            <div id="previewCar" class="preview-car" aria-label="معاينة السيارة المختارة"></div>
+            <div class="preview-info">
+              <strong id="selectedCarName">سيارة رياضية</strong>
+              <small id="selectedCarSpeed">سرعة 480</small>
+            </div>
+            <span class="featured-badge">مميز</span>
+          </div>
+          <div class="store-metrics">
+            <div><strong>4.8★</strong><span>التقييم</span></div>
+            <div><strong>+10K</strong><span>تنزيل</span></div>
+            <div><strong>مناسب للجميع</strong><span>الفئة العمرية</span></div>
+          </div>
+          <div class="car-status">
+            <span><i></i> متاحة للسباق</span>
+            <span id="selectedTrackLabel">ليلي</span>
+          </div>
+          <div class="selectors">
+            <div>
+              <span class="selector-label">السيارة</span>
+              <div class="car-inventory" aria-label="مخزون السيارات">
+                <button class="car-choice selected" type="button" data-color="#2563eb" data-model="sport" data-speed="480" aria-label="سيارة رياضية زرقاء، سرعة 480"><span class="real-car sport" style="background:#2563eb"></span></button>
+                <button class="car-choice" type="button" data-color="#ef4444" data-model="luxury" data-speed="430" aria-label="سيارة فاخرة حمراء، سرعة 430"><span class="real-car luxury" style="background:#ef4444"></span></button>
+                <button class="car-choice" type="button" data-color="#22c55e" data-model="suv" data-speed="380" aria-label="دفع رباعي أخضر، سرعة 380"><span class="real-car suv" style="background:#22c55e"></span></button>
+                <button class="car-choice" type="button" data-color="#a855f7" data-model="classic" data-speed="350" aria-label="سيارة كلاسيكية بنفسجية، سرعة 350"><span class="real-car classic" style="background:#a855f7"></span></button>
+              </div>
+              <div id="speedStats" class="speed-stats">سرعة السيارة: <strong>480</strong></div>
+            </div>
+            <div>
+              <span class="selector-label">الطريق والخلفية</span>
+              <div class="track-inventory" aria-label="خيارات الطرق والخلفيات">
+                <button class="track-choice selected" type="button" data-theme="night" aria-label="طريق ليلي">🌙</button>
+                <button class="track-choice" type="button" data-theme="city" aria-label="طريق مدينة">🏙️</button>
+                <button class="track-choice" type="button" data-theme="desert" aria-label="طريق صحراوي">🏜️</button>
+              </div>
+            </div>
+          </div>
+          <button id="startButton" class="primary-action" type="button"><span>دخول السباق</span><b>→</b></button>
+          <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+            <button type="button" class="active" aria-label="الرئيسية">⌂<small>الرئيسية</small></button>
+            <button type="button" aria-label="السيارات">◆<small>السيارات</small></button>
+            <button type="button" aria-label="الإنجازات">♛<small>الإنجازات</small></button>
+          </nav>
+        </div>
+      </section>
+
+      <section id="gameOverScreen" class="overlay" hidden>
+        <div class="panel">
+          <p class="eyebrow">انتهت الجولة</p>
+          <h2>تحطيم!</h2>
+          <p id="finalScore">قطعت 0 متر</p>
+          <div id="leaderboard" class="leaderboard"></div>
+          <button id="restartButton" type="button">جولة جديدة</button>
+        </div>
+      </section>
+
+      <div class="touch-controls" aria-label="تحكم اللمس">
+        <button id="leftButton" type="button" aria-label="تحرك لليسار">←</button>
+        <button id="rightButton" type="button" aria-label="تحرك لليمين">→</button>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
